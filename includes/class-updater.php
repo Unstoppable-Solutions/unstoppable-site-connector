@@ -66,6 +66,16 @@ final class USCN_Updater {
 		// up to date, instead of asking wordpress.org and every premium updater a second time (each round
 		// holds this request, and its database connection, open). A WordPress update still re-checks.
 		USCN_Activity::diff_and_log();
+
+		// Something changed: empty the page caches so visitors get pages built with the new code.
+		$cache = array();
+		foreach ( $results as $r ) {
+			if ( isset( $r['result'] ) && 'updated' === $r['result'] ) {
+				$cache = USCN_Cache::clear_all();
+				break;
+			}
+		}
+
 		if ( $core ) {
 			$status = USCN_Status::collect( true );
 		} else {
@@ -76,6 +86,7 @@ final class USCN_Updater {
 
 		return array(
 			'results' => $results,
+			'cache'   => $cache,
 			'status'  => $status,
 		);
 	}

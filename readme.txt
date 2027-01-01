@@ -4,7 +4,7 @@ Donate link: https://unstoppablesolutions.app/donate
 Tags: manage multiple sites, updates, maintenance, remote management, agency
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 0.12.2
+Stable tag: 0.13.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,7 @@ Connects this site to your web professional's Unstoppable Site Manager dashboard
 Unstoppable Site Connector links this site to an **Unstoppable Site Manager** dashboard, which your web designer or agency runs on their own WordPress site (not a service run by Unstoppable Solutions). **Connecting delegates administration of this site to whoever runs that dashboard.** Once connected, they can:
 
 * see this site's health: pending updates, WordPress and PHP versions, SSL certificate expiry;
-* update WordPress, plugins and themes;
+* update WordPress, plugins and themes, then empty this site's page cache so visitors get the updated pages;
 * install, activate, deactivate and delete plugins;
 * open this site's admin area already signed in (one-click sign-in, can be turned off);
 * build a monthly care report from this site's activity log;
@@ -69,6 +69,10 @@ Lock this site to the dashboard's address (Tools > Unstoppable Site Connector > 
 
 Please email support@unstoppablesolutions.app privately with the details instead of posting publicly. You'll get a reply within two business days.
 
+= Which caches are cleared after an update? =
+
+When an update from the dashboard installs something new, the connector empties the page caches it finds on this site: WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer, Cache Enabler, Breeze, Hummingbird, WP-Optimize, Comet Cache, Autoptimize, Nginx Helper, WP Engine's cache and Elementor's CSS files. Nothing is cleared when nothing was updated. To turn it off, add `add_filter( 'uscn_clear_cache_after_updates', '__return_false' );` to a small plugin or your theme's functions.php. Other cache plugins can hook into `uscn_after_clear_cache`.
+
 = Updates fail with a message about FTP credentials =
 
 Your host requires FTP details to change files, so remote updates can't run. Ask your host to allow direct file writes.
@@ -86,6 +90,10 @@ Your host requires FTP details to change files, so remote updates can't run. Ask
 **Plugin ZIPs from your dashboard.** When the dashboard installs a plugin that is not from WordPress.org, this site downloads the ZIP from the connected dashboard's own site, and from nowhere else.
 
 == Changelog ==
+
+= 0.13.0 =
+* New: after the dashboard updates plugins, themes or WordPress, the site's page cache is emptied, so visitors don't keep getting pages built with the old version. Works with WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer, Cache Enabler, Breeze, Hummingbird, WP-Optimize, Comet Cache, Autoptimize, Nginx Helper, WP Engine and Elementor's CSS files. The dashboard shows which caches were cleared.
+* Tested with WordPress 7.2.
 
 = 0.12.2 =
 * Improved: an update from the dashboard checks wordpress.org and premium plugin update servers once instead of twice, so updates finish sooner and hold the site's database connection for less time.
@@ -151,6 +159,9 @@ Your host requires FTP details to change files, so remote updates can't run. Ask
 * Renamed from FM Connector to Unstoppable Site Connector. Takes over FM Connector's connection, settings and activity log, then removes FM Connector.
 
 == Upgrade Notice ==
+
+= 0.13.0 =
+Clears the site's page cache after dashboard updates. Update Unstoppable Site Manager to 0.27.4 to see which caches were cleared.
 
 = 0.12.2 =
 Faster, lighter updates from the dashboard; one less user count per status report.
